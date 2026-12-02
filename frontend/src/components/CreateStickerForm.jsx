@@ -5,7 +5,6 @@ export default function CreateStickerForm({ onCreated, onCancel }) {
   const [form, setForm] = useState({
     name: '',
     description: '',
-    price: 0,
     category: 'Custom',
     imageUrl: '',
     audioUrl: ''
@@ -50,8 +49,7 @@ export default function CreateStickerForm({ onCreated, onCancel }) {
     try {
       const formData = new FormData();
       formData.append('name', form.name);
-      formData.append('description', form.description);
-      formData.append('price', form.price);
+      if (form.description) formData.append('description', form.description);
       formData.append('category', form.category);
 
       if (imageFile) {
@@ -79,7 +77,7 @@ export default function CreateStickerForm({ onCreated, onCancel }) {
     <div className="create-form-card">
       <h3>Criar Nova Fudirinha</h3>
       <p className="form-hint">
-        Simule a nova função de figurinhas com áudio do WhatsApp: envie uma imagem/vídeo + um áudio (até ~10s recomendado).
+        Simule a nova função de figurinhas com áudio do WhatsApp: envie uma imagem e, se quiser, um áudio (até 4MB cada).
       </p>
 
       {error && <div className="error-msg">{error}</div>}
@@ -107,33 +105,20 @@ export default function CreateStickerForm({ onCreated, onCancel }) {
         </div>
 
         <div className="form-group">
-          <label>Descrição *</label>
+          <label>Descrição (opcional)</label>
           <textarea
             name="description"
             value={form.description}
             onChange={handleChange}
             placeholder="Descreva a figurinha..."
             rows={2}
-            required
-          />
-        </div>
-
-        <div className="form-group">
-          <label>Preço (opcional, R$)</label>
-          <input
-            type="number"
-            name="price"
-            value={form.price}
-            onChange={handleChange}
-            min="0"
-            step="0.01"
           />
         </div>
 
         <div className="form-row">
           <div className="form-group">
-            <label>Imagem / Vídeo *</label>
-            <input type="file" accept="image/*,video/*" onChange={handleImageChange} />
+            <label>Imagem *</label>
+            <input type="file" accept="image/*" onChange={handleImageChange} />
             <small>ou cole uma URL:</small>
             <input
               name="imageUrl"
@@ -148,7 +133,7 @@ export default function CreateStickerForm({ onCreated, onCancel }) {
           </div>
 
           <div className="form-group">
-            <label>Áudio *</label>
+            <label>Áudio (opcional)</label>
             <input type="file" accept="audio/*" onChange={handleAudioChange} />
             <small>ou cole uma URL:</small>
             <input
